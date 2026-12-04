@@ -434,6 +434,8 @@ void GcodeSuite::G28() {
       tool_change(0, true);
     #endif
 
+    TERN_(ABORT_ON_ENDSTOP, planner.abort_on_endstop = false);
+
     TERN_(HAS_DUPLICATION_MODE, motion.set_extruder_duplication(false));
 
     motion.remember_feedrate_scaling_off();
@@ -683,6 +685,8 @@ void GcodeSuite::G28() {
 
     // Reload workspace offsets
     TERN_(CNC_COORDINATE_SYSTEMS, (void)select_coordinate_system(old_coordinate_system));
+
+    TERN_(ABORT_ON_ENDSTOP, planner.abort_on_endstop = true);
 
     if (ENABLED(NANODLP_Z_SYNC) && (ENABLED(NANODLP_ALL_AXIS) || TERN0(HAS_Z_AXIS, doZ)))
       SERIAL_ECHOLNPGM(STR_Z_MOVE_COMP);
